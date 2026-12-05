@@ -1,9 +1,11 @@
 # Tableau Downtime Analysis
 
-The uploaded Tableau workbook (`Daikibo_Downtime_Analysis.twb`) contains:
+The Tableau workbook is included in this folder as [`Daikibo_Downtime_Analysis.twb`](Daikibo_Downtime_Analysis.twb).
+
+It contains:
 
 - Worksheet: `Down Time per Device Type`
 - Worksheet: `Down Time per Factory`
 - Dashboard: `Dashboard 1`
 
-The workbook references the source telemetry JSON from a local Windows directory. To make the workbook portable, update its data connection in Tableau to use the repository's `Data/daikibo-telemetry-data.json` file after that source file has been uploaded. The `.twb` workbook itself should be added to this folder.
+**Data connection note:** The workbook references the source telemetry JSON from a local Windows directory. The raw JSON file is not included in this repository because it is approximately 61 MB. To refresh the workbook on another computer, obtain the source data and update the workbook's data connection in Tableau.
