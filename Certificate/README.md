@@ -6,4 +6,4 @@
 - **Issued by:** Forage
 - **Practical task areas listed on the certificate:** Data analysis; Forensic technology
 
-The original PDF certificate should be uploaded alongside this record as `deloitte-certificate.pdf`.
+The original PDF certificate is included in this folder as [`deloitte certificate.pdf`](deloitte%20certificate.pdf).
