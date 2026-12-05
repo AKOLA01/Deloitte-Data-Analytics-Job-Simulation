@@ -14,7 +14,7 @@ This repository documents Abdullah Kola's completion of the **Deloitte Data Anal
 
 The supplied telemetry JSON contains 160,704 records across four factories and nine device types. The Tableau workbook includes two worksheets—`Down Time per Device Type` and `Down Time per Factory`—and a dashboard named `Dashboard 1`.
 
-The source data contains 160,601 `healthy` records and 103 `unhealthy` records. See [`Data/README.md`](Data/README.md) and [`Tableau/README.md`](Tableau/README.md) for dataset and workbook notes.
+The source data contains 160,601 `healthy` records and 103 `unhealthy` records. The Tableau workbook is included at [`Tableau/Daikibo_Downtime_Analysis.twb`](Tableau/Daikibo_Downtime_Analysis.twb). See [`Data/README.md`](Data/README.md) and [`Tableau/README.md`](Tableau/README.md) for dataset and workbook notes.
 
 ### 2. Equality analysis
 
@@ -37,24 +37,26 @@ The source workbook's `Equality class` column was blank, so no classifications h
 ```text
 .
 ├── Certificate/
-│   └── README.md
+│   ├── README.md
+│   └── deloitte certificate.pdf
 ├── Data/
 │   └── README.md
 ├── Equality-Analysis/
 │   ├── Task_5_Equality_Table.xlsx
 │   └── equality_table.csv
 ├── Tableau/
+│   ├── Daikibo_Downtime_Analysis.twb
 │   └── README.md
 └── README.md
 ```
 
 ## Certificate
 
-The certificate record is documented in [`Certificate/README.md`](Certificate/README.md). The original PDF certificate still needs to be uploaded as `Certificate/deloitte-certificate.pdf`.
+The original PDF certificate is included at [`Certificate/deloitte certificate.pdf`](Certificate/deloitte%20certificate.pdf).
 
-## Remaining source files to add
+## Dataset availability
 
-The original Tableau `.twb`, certificate PDF, and raw telemetry JSON have not yet been added. The telemetry JSON is approximately 59 MB (about 61 MB decimal); check the repository's file-size and sharing constraints before uploading it. The Tableau workbook currently references a local Windows data path and will need its connection updated to a repository-relative data path to be portable.
+The raw telemetry JSON (approximately 61 MB) is not included in this repository. The workbook references a local Windows data path, so its data connection must be updated to a local copy of the source JSON before the workbook can be refreshed on another computer. See [`Data/README.md`](Data/README.md).
 
 ---
 
