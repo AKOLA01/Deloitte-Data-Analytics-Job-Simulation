@@ -12,13 +12,18 @@ This repository documents Abdullah Kola's completion of the **Deloitte Data Anal
 
 ### 1. Daikibo telemetry downtime analysis
 
-The supplied telemetry JSON contains 160,704 records across four factories and nine device types. The provided Tableau workbook includes two worksheets—`Down Time per Device Type` and `Down Time per Factory`—and a dashboard named `Dashboard 1`.
+The supplied telemetry JSON contains 160,704 records across four factories and nine device types. The Tableau workbook includes two worksheets—`Down Time per Device Type` and `Down Time per Factory`—and a dashboard named `Dashboard 1`.
 
 The source data contains 160,601 `healthy` records and 103 `unhealthy` records. See [`Data/README.md`](Data/README.md) and [`Tableau/README.md`](Tableau/README.md) for dataset and workbook notes.
 
 ### 2. Equality analysis
 
-The supplied Excel file contains 36 factory/job-role rows with an `Equality Score` field. A CSV copy of the table is included at [`Equality-Analysis/equality_table.csv`](Equality-Analysis/equality_table.csv). The source workbook's `Equality class` column was blank, so no classifications have been inferred or added.
+The supplied Excel workbook contains 36 factory/job-role rows with an `Equality Score` field. Both the original workbook and an extracted CSV copy are included:
+
+- [`Equality-Analysis/Task_5_Equality_Table.xlsx`](Equality-Analysis/Task_5_Equality_Table.xlsx)
+- [`Equality-Analysis/equality_table.csv`](Equality-Analysis/equality_table.csv)
+
+The source workbook's `Equality class` column was blank, so no classifications have been inferred or added.
 
 ## Tools
 
@@ -36,6 +41,7 @@ The supplied Excel file contains 36 factory/job-role rows with an `Equality Scor
 ├── Data/
 │   └── README.md
 ├── Equality-Analysis/
+│   ├── Task_5_Equality_Table.xlsx
 │   └── equality_table.csv
 ├── Tableau/
 │   └── README.md
@@ -44,11 +50,11 @@ The supplied Excel file contains 36 factory/job-role rows with an `Equality Scor
 
 ## Certificate
 
-The certificate record is documented in [`Certificate/README.md`](Certificate/README.md). Add the original PDF as `Certificate/deloitte-certificate.pdf` so recruiters can view the issued certificate itself.
+The certificate record is documented in [`Certificate/README.md`](Certificate/README.md). The original PDF certificate still needs to be uploaded as `Certificate/deloitte-certificate.pdf`.
 
 ## Remaining source files to add
 
-The uploaded PDF, Tableau `.twb`, Excel `.xlsx`, and raw telemetry `.json` have not been committed as binary/source files in this update. Add the original files to the corresponding folders if they are permitted to be shared. The Tableau workbook currently points to a local Windows data path and will need its connection updated to the repository data path to be portable.
+The original Tableau `.twb`, certificate PDF, and raw telemetry JSON have not yet been added. The telemetry JSON is approximately 59 MB (about 61 MB decimal); check the repository's file-size and sharing constraints before uploading it. The Tableau workbook currently references a local Windows data path and will need its connection updated to a repository-relative data path to be portable.
 
 ---
 
