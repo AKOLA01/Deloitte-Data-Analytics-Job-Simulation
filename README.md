@@ -25,6 +25,17 @@ The supplied Excel workbook contains 36 factory/job-role rows with an `Equality 
 
 The source workbook's `Equality class` column was blank, so no classifications have been inferred or added.
 
+## Equality data validation
+
+Run the standard-library CSV validator from the repository root:
+
+```bash
+python Equality-Analysis/validate_equality_data.py
+python -m unittest discover -s Equality-Analysis/tests -v
+```
+
+The validator checks required columns, missing factory / job-role values, numeric equality scores and duplicate factory-role pairs. It reports blank `Equality class` values without inventing classifications.
+
 ## Tools
 
 - Microsoft Excel
@@ -43,7 +54,10 @@ The source workbook's `Equality class` column was blank, so no classifications h
 │   └── README.md
 ├── Equality-Analysis/
 │   ├── Task_5_Equality_Table.xlsx
-│   └── equality_table.csv
+│   ├── equality_table.csv
+│   ├── validate_equality_data.py
+│   └── tests/
+│       └── test_validate_equality_data.py
 ├── Tableau/
 │   ├── Daikibo_Downtime_Analysis.twb
 │   └── README.md
