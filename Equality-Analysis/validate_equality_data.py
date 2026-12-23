@@ -1,9 +1,10 @@
-"""Validate the Deloitte equality-analysis CSV without inferring blank classes."""
+""""Validate the Deloitte equality-analysis CSV without inferring blank classes."""
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,7 @@ REQUIRED_COLUMNS = ["Factory", "Job Role", "Equality Score", "Equality class"]
 
 
 def validate_equality_csv(path: str | Path) -> dict[str, Any]:
-    """Report schema, completeness, numeric-score and duplicate-key checks."""
+    """Report schema, completeness, finite numeric-score and duplicate-key checks."""
     csv_path = Path(path)
     if not csv_path.is_file():
         raise FileNotFoundError(f"Equality dataset not found: {csv_path}")
@@ -40,9 +41,12 @@ def validate_equality_csv(path: str | Path) -> dict[str, Any]:
             seen_pairs.add(pair)
 
         try:
-            float(score)
+            numeric_score = float(score)
         except (TypeError, ValueError):
             invalid_score_rows.append(line_number)
+        else:
+            if not math.isfinite(numeric_score):
+                invalid_score_rows.append(line_number)
 
     unclassified_rows = sum(
         not (row.get("Equality class") or "").strip() for row in rows
