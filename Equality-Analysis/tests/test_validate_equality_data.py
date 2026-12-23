@@ -37,6 +37,16 @@ class EqualityCsvValidationTests(unittest.TestCase):
         self.assertFalse(report["data_valid"])
         self.assertEqual(report["invalid_score_rows"], [2])
 
+    def test_non_finite_scores_are_reported(self):
+        for score in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(score=score):
+                path = self.write_csv([
+                    {"Factory": "Factory A", "Job Role": "Engineer", "Equality Score": score, "Equality class": ""},
+                ])
+                report = validate_equality_csv(path)
+                self.assertFalse(report["data_valid"])
+                self.assertEqual(report["invalid_score_rows"], [2])
+
     def test_duplicate_factory_role_pairs_are_reported(self):
         row = {"Factory": "Factory A", "Job Role": "Engineer", "Equality Score": "-5", "Equality class": ""}
         report = validate_equality_csv(self.write_csv([row, row]))
