@@ -1,4 +1,4 @@
-""""Validate the Deloitte equality-analysis CSV without inferring blank classes."""
+"""Validate the Deloitte equality-analysis CSV without inferring blank classes."""
 from __future__ import annotations
 
 import argparse
